@@ -6,7 +6,7 @@ const P = DEFAULT_PARTIES;
 // Nombres típicos del escrutinio
 const cases = { 'PP': 'pp', 'PSOE': 'psoe', 'PSC-PSOE': 'psoe', 'VOX': 'vox', 'ERC-PODEMOS': 'erc', 'JxCAT-JUNTS': 'junts',
   'EH Bildu': 'bildu', 'EAJ-PNV': 'pnv', 'B.N.G.': 'bng', 'CCa': 'cc', 'UPN': 'upn', 'SALF': 'salf', 'Se Acabó La Fiesta': 'salf',
-  'FRENTE AMPLIO': 'fa', 'COMUNS': 'fa', 'PODEMOS': 'podemos', 'ADELANTE ANDALUCÍA': 'aa', 'PACMA': null };
+  'FRENTE AMPLIO': 'fa', 'COMUNS': 'fa', 'PODEMOS': 'podemos', 'ADELANTE ANDALUCÍA': 'aa', 'PACMA': null, 'ALHORA': 'alhora', 'COMUNS-FRONT AMPLI': 'fa' };
 for (const [n, id] of Object.entries(cases)) assert.equal(matchParty(n, P), id, n);
 
 // Estructura tipo Ministerio (anidada, strings con coma)

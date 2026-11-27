@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Porra 29-N</title>
-<meta name="description" content="La porra de las generales del 29-N: apuesta los escaños y sigue el ranking en directo con el escrutinio.">
+<meta name="description" content="La porra de les generals del 29-N: aposta els escons i segueix el rànquing en directe amb l'escrutini.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 26a14 14 0 0 1 28 0h-7a7 7 0 0 0-14 0z' fill='%23a3122a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: noche electoral entre amigos, rótulo de tele con picardía, sin solemnidad.
+VOICE: nit electoral entre amics, rètol de tele amb picardia, sense solemnitat.
 IDEA: el grafismo de una noche electoral en la tele: hemiciclo grande, marcador, ranking que se reordena.
-PICTURE: el hemiciclo de 350 escaños que refleja tu apuesta, la media del grupo o el escrutinio real.
-COLOUR and TYPE: rojo terciopelo del Congreso como franja, blanco o noche, oro para quien va ganando; los colores de los partidos. Barlow Condensed + Barlow.
-LAYOUT: franja roja con título y marcador; hemiciclo y panel (formulario o ranking) lado a lado; tabla de apuestas debajo.
+PICTURE: l'hemicicle de 350 escons que reflecteix la teva aposta, la mitjana del grup o l'escrutini real.
+COLOUR and TYPE: vermell vellut del Congrés com a franja, blanc o nit, or per a qui va guanyant; els colors dels partits. Barlow Condensed + Barlow.
+LAYOUT: franja vermella amb títol i marcador; hemicicle i panell (formulari o rànquing) de costat; taula d'apostes a sota.
 */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#131216);--panel:light-dark(#f3f2f0,#1d1b21);--line:light-dark(#dedbd6,#2f2c34);
@@ -113,11 +113,11 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);border:1px solid va
   <div class="wrap">
     <div>
       <h1>La porra del 29-N</h1>
-      <p>Generales al Congreso · 350 escaños · gana quien menos se equivoque</p>
+      <p>Generals al Congrés · 350 escons · guanya qui s'equivoqui menys</p>
     </div>
     <div class="score" aria-live="polite">
       <b id="bigNum">…</b>
-      <span id="bigLabel">Cargando</span>
+      <span id="bigLabel">Carregant</span>
       <div class="bar"><i id="scrBar"></i></div>
     </div>
   </div>
@@ -127,7 +127,7 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);border:1px solid va
   <section class="band">
     <div class="wrap stage">
       <div>
-        <div class="fig" id="fig"><svg id="hemi" role="img" aria-label="Hemiciclo del Congreso"></svg></div>
+        <div class="fig" id="fig"><svg id="hemi" role="img" aria-label="Hemicicle del Congrés"></svg></div>
         <div class="legend" id="legend"></div>
         <p class="note" id="figNote"></p>
       </div>
@@ -135,33 +135,33 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);border:1px solid va
       <div>
         <!-- Formulario: abierto hasta el cierre -->
         <div class="card" id="betCard">
-          <h2>Tu apuesta</h2>
-          <p class="muted" style="margin-top:-6px">Reparte los 350 escaños. Con tu nombre y un PIN de 4 números puedes cambiarla hasta el domingo a las 20:00.</p>
+          <h2>La teva aposta</h2>
+          <p class="muted" style="margin-top:-6px">Reparteix els 350 escons. Amb el teu nom i un PIN de 4 números la pots canviar fins diumenge a les 20:00.</p>
           <form id="betForm" novalidate>
             <div class="row3">
-              <div><label for="fName">Nombre</label><input id="fName" maxlength="24" autocomplete="nickname" required></div>
+              <div><label for="fName">Nom</label><input id="fName" maxlength="24" autocomplete="nickname" required></div>
               <div><label for="fPin">PIN</label><input id="fPin" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="off" required></div>
-              <div id="codeWrap"><label for="fCode">Código del grupo</label><input id="fCode" autocomplete="off"></div>
+              <div id="codeWrap"><label for="fCode">Codi del grup</label><input id="fCode" autocomplete="off"></div>
             </div>
             <div id="partyRows"></div>
             <div class="sticky">
-              <span class="left" id="leftCount">Faltan 350</span>
-              <button class="primary" id="saveBtn" type="submit" disabled>Guardar apuesta</button>
+              <span class="left" id="leftCount">En falten 350</span>
+              <button class="primary" id="saveBtn" type="submit" disabled>Desa l'aposta</button>
             </div>
             <p class="msg" id="betMsg" role="status"></p>
-            <button class="link" type="button" id="loadMine">¿Ya apostaste? Carga tu apuesta con tu nombre y PIN</button>
+            <button class="link" type="button" id="loadMine">Ja has apostat? Carrega la teva aposta amb el nom i el PIN</button>
           </form>
         </div>
 
         <!-- Ranking: tras el cierre -->
         <div class="card hide" id="rankCard">
-          <h2 id="rankTitle">Ranking</h2>
+          <h2 id="rankTitle">Rànquing</h2>
           <p class="muted" id="rankSub" style="margin-top:-6px"></p>
           <ol class="rank" id="rank"></ol>
         </div>
 
         <div id="whoWrap" style="margin-top:18px">
-          <h3 id="whoTitle">Ya han apostado</h3>
+          <h3 id="whoTitle">Ja han apostat</h3>
           <ul class="chips" id="who"></ul>
         </div>
       </div>
@@ -170,8 +170,8 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);border:1px solid va
 
   <section class="band hide" id="tableBand" style="padding-top:0">
     <div class="wrap">
-      <h2>Todas las apuestas</h2>
-      <p class="muted" style="margin-top:-6px">En verde, los plenos. La fila de arriba es el escrutinio actual.</p>
+      <h2>Totes les apostes</h2>
+      <p class="muted" style="margin-top:-6px">En verd, els plens. La columna Real és l'escrutini actual.</p>
       <div class="scroll"><table id="matrix"></table></div>
     </div>
   </section>
@@ -179,45 +179,45 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);border:1px solid va
   <!-- Panel de admin: /#admin -->
   <section class="band" id="admin">
     <div class="wrap">
-      <h2>Panel de admin</h2>
+      <h2>Panell d'admin</h2>
       <div class="card" id="adminLogin" style="max-width:420px">
-        <label for="aCode">Código de admin</label>
+        <label for="aCode">Codi d'admin</label>
         <input id="aCode" type="password" autocomplete="current-password">
-        <p><button class="primary" id="aEnter" type="button">Entrar</button></p>
+        <p><button class="primary" id="aEnter" type="button">Entra</button></p>
         <p class="msg" id="aLoginMsg" role="status"></p>
       </div>
       <div class="agrid hide" id="adminBody">
         <div class="card">
-          <h3>Escrutinio</h3>
-          <div class="seg" role="group" aria-label="Origen de los resultados">
-            <button type="button" data-mode="auto" aria-pressed="false">Automático</button>
+          <h3>Escrutini</h3>
+          <div class="seg" role="group" aria-label="Origen dels resultats">
+            <button type="button" data-mode="auto" aria-pressed="false">Automàtic</button>
             <button type="button" data-mode="manual" aria-pressed="false">Manual</button>
           </div>
-          <p class="note">Automático lee el JSON del Ministerio cada 20 s. Si falla, se queda con el último dato bueno o con el manual.</p>
-          <label for="aUrl">URL del JSON de resultados</label>
+          <p class="note">Automàtic llegeix el JSON del Ministeri cada 20 s. Si falla, es queda amb l'última dada bona o amb la manual.</p>
+          <label for="aUrl">URL del JSON de resultats</label>
           <input id="aUrl" placeholder="https://…">
-          <p style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="aTest">Probar</button><button type="button" class="primary" id="aSaveUrl">Guardar URL</button></p>
+          <p style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="aTest">Prova</button><button type="button" class="primary" id="aSaveUrl">Desa la URL</button></p>
           <pre id="aTestOut" class="hide"></pre>
           <p class="msg" id="aFeedMsg" role="status"></p>
         </div>
         <div class="card">
-          <h3>Resultados a mano</h3>
+          <h3>Resultats a mà</h3>
           <div id="aRows"></div>
-          <label for="aEsc" style="margin-top:10px">% escrutado</label>
+          <label for="aEsc" style="margin-top:10px">% escrutat</label>
           <input id="aEsc" inputmode="decimal">
-          <div class="sticky"><span class="left" id="aSum">0 / 350</span><button class="primary" type="button" id="aSaveRes">Guardar y pasar a manual</button></div>
+          <div class="sticky"><span class="left" id="aSum">0 / 350</span><button class="primary" type="button" id="aSaveRes">Desa i passa a manual</button></div>
           <p class="msg" id="aResMsg" role="status"></p>
         </div>
         <div class="card">
-          <h3>Apuestas</h3>
+          <h3>Apostes</h3>
           <ul class="rank" id="aBets"></ul>
           <p class="msg" id="aBetMsg" role="status"></p>
         </div>
         <div class="card">
-          <h3>Partidos</h3>
-          <p class="note">Lista en JSON: id, name, color, pos (0 izquierda, 100 derecha) y aliases para reconocerlos en el escrutinio. Cámbiala antes de que nadie apueste.</p>
+          <h3>Partits</h3>
+          <p class="note">Llista en JSON: id, name, color, pos (0 esquerra, 100 dreta) i aliases per reconèixer-los a l'escrutini. Canvia-la abans que ningú aposti.</p>
           <textarea id="aParties" rows="10" spellcheck="false"></textarea>
-          <p style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="primary" id="aSaveParties">Guardar partidos</button><button type="button" id="aResetParties">Restaurar por defecto</button></p>
+          <p style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="primary" id="aSaveParties">Desa els partits</button><button type="button" id="aResetParties">Restaura per defecte</button></p>
           <p class="msg" id="aPartyMsg" role="status"></p>
         </div>
       </div>
@@ -227,7 +227,7 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);border:1px solid va
 
 <footer class="band" style="padding-block:20px">
   <div class="wrap">
-    <span>Escaños según el escrutinio provisional. Sin valor oficial, solo honor.</span>
+    <span>Escons segons l'escrutini provisional. Sense valor oficial, només honor.</span>
     <a href="#admin">Admin</a>
   </div>
 </footer>
@@ -237,15 +237,15 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);border:1px solid va
 const TOTAL = 350;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtTime = iso => new Intl.DateTimeFormat('es-ES', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Madrid'}).format(new Date(iso));
-const pct = n => (Math.round(n * 100) / 100).toLocaleString('es-ES', {maximumFractionDigits:2}) + '%';
+const fmtTime = iso => new Intl.DateTimeFormat('ca-ES', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Madrid'}).format(new Date(iso));
+const pct = n => (Math.round(n * 100) / 100).toLocaleString('ca-ES', {maximumFractionDigits:2}) + '%';
 const store = {
   get(k){ try { return localStorage.getItem('porra29n:' + k) || ''; } catch { return ''; } },
   set(k, v){ try { localStorage.setItem('porra29n:' + k, v); } catch {} }
 };
 
-let S = null;            // último estado del servidor
-let draft = {};          // apuesta que se está escribiendo
+let S = null;            // últim estat del servidor
+let draft = {};          // aposta que s'està escrivint
 let open = new Set();    // filas del ranking desplegadas
 let timer = null;
 let formBuilt = '';
@@ -290,14 +290,14 @@ function hemiSource() {
   if (!S) return {seats: {}, num: '', lab: ''};
   if (!S.closed) {
     const sum = Object.values(draft).reduce((a, b) => a + (b || 0), 0);
-    return {seats: draft, num: sum + '/' + TOTAL, lab: 'tu apuesta'};
+    return {seats: draft, num: sum + '/' + TOTAL, lab: 'la teva aposta'};
   }
-  if (hasResults()) return {seats: S.results.seats, num: pct(S.results.escrutado || 0), lab: 'escrutado'};
+  if (hasResults()) return {seats: S.results.seats, num: pct(S.results.escrutado || 0), lab: 'escrutat'};
   const bets = S.bets.filter(b => b.seats);
-  if (!bets.length) return {seats: {}, num: '0', lab: 'apuestas'};
+  if (!bets.length) return {seats: {}, num: '0', lab: 'apostes'};
   const avg = {};
   S.parties.forEach(p => avg[p.id] = bets.reduce((a, b) => a + (b.seats[p.id] || 0), 0) / bets.length);
-  return {seats: roundTo350(avg), num: bets.length, lab: 'media del grupo'};
+  return {seats: roundTo350(avg), num: bets.length, lab: 'mitjana del grup'};
 }
 function roundTo350(avg) {
   const ids = Object.keys(avg);
@@ -324,7 +324,7 @@ function paintHemi() {
   if (l) l.textContent = src.lab;
   $('legend').innerHTML = S.parties.filter(p => src.seats[p.id]).sort((a, b) => (src.seats[b.id] || 0) - (src.seats[a.id] || 0))
     .map(p => `<span><i class="dot" style="background:${esc(p.color)}"></i>${esc(p.name)} <b>${src.seats[p.id]}</b></span>`).join('');
-  $('hemi').setAttribute('aria-label', 'Hemiciclo: ' + S.parties.map(p => p.name + ' ' + (src.seats[p.id] || 0)).join(', '));
+  $('hemi').setAttribute('aria-label', 'Hemicicle: ' + S.parties.map(p => p.name + ' ' + (src.seats[p.id] || 0)).join(', '));
 }
 
 /* ---------- Estado ---------- */
@@ -338,7 +338,7 @@ async function load() {
     S = j;
     render();
   } catch (e) {
-    $('bigLabel').textContent = 'No se puede conectar. Reintentando…';
+    $('bigLabel').textContent = 'No es pot connectar. Tornant-ho a provar…';
   }
   clearTimeout(timer);
   timer = setTimeout(load, S && S.closed ? 15000 : 60000);
@@ -347,7 +347,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) load
 
 function countdown() {
   const ms = Date.parse(S.deadline) - Date.now();
-  if (ms <= 0) return 'cerrado';
+  if (ms <= 0) return 'tancat';
   const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
   return d ? `${d} d ${h} h` : h ? `${h} h ${m} min` : `${m} min`;
 }
@@ -358,25 +358,25 @@ function render() {
   // Marcador
   if (!closed) {
     $('bigNum').textContent = countdown();
-    $('bigLabel').textContent = 'para cerrar apuestas · domingo 20:00';
+    $('bigLabel').textContent = 'per tancar les apostes · diumenge 20:00';
     $('scrBar').style.width = '0';
   } else if (hasResults()) {
     $('bigNum').textContent = pct(S.results.escrutado || 0);
-    $('bigLabel').textContent = 'escrutado · actualizado ' + fmtTime(S.results.updatedAt) + (S.results.stale ? ' (dato anterior)' : '');
+    $('bigLabel').textContent = 'escrutat · actualitzat ' + fmtTime(S.results.updatedAt) + (S.results.stale ? ' (dada anterior)' : '');
     $('scrBar').style.width = Math.min(100, S.results.escrutado || 0) + '%';
   } else {
-    $('bigNum').textContent = S.bets.length + (S.bets.length === 1 ? ' apuesta' : ' apuestas');
-    $('bigLabel').textContent = 'cerradas · el escrutinio empieza tras las 20:00';
+    $('bigNum').textContent = S.bets.length + (S.bets.length === 1 ? ' aposta' : ' apostes');
+    $('bigLabel').textContent = 'tancades · l\'escrutini comença després de les 20:00';
     $('scrBar').style.width = '0';
   }
   $('betCard').classList.toggle('hide', closed);
   $('rankCard').classList.toggle('hide', !closed);
   $('tableBand').classList.toggle('hide', !closed || !S.bets.length);
   $('codeWrap').classList.toggle('hide', !S.groupCode);
-  $('figNote').textContent = !closed ? 'El hemiciclo se mueve con tu apuesta.' : hasResults() ? 'Escaños del escrutinio provisional.' : 'Media de todas las apuestas.';
-  // Quién ha apostado
-  $('whoTitle').textContent = closed ? 'Participantes' : `Ya han apostado (${S.bets.length})`;
-  $('who').innerHTML = S.bets.length ? S.bets.map(b => `<li>${esc(b.name)}</li>`).join('') : '<li class="muted">Nadie todavía. Estrénala tú.</li>';
+  $('figNote').textContent = !closed ? 'L\'hemicicle es mou amb la teva aposta.' : hasResults() ? 'Escons de l\'escrutini provisional.' : 'Mitjana de totes les apostes.';
+  // Qui ha apostat
+  $('whoTitle').textContent = closed ? 'Participants' : `Ja han apostat (${S.bets.length})`;
+  $('who').innerHTML = S.bets.length ? S.bets.map(b => `<li>${esc(b.name)}</li>`).join('') : '<li class="muted">Encara ningú. Estrena-la tu.</li>';
   $('whoWrap').classList.toggle('hide', closed && S.bets.length > 0);
   if (!closed) buildForm(); else { renderRank(); renderMatrix(); }
   paintHemi();
@@ -392,9 +392,9 @@ function buildForm() {
     <div class="prow">
       <i class="dot" style="background:${esc(p.color)}"></i>
       <label for="in-${esc(p.id)}" style="margin:0;font-weight:500">${esc(p.name)}</label>
-      <button type="button" class="step" data-id="${esc(p.id)}" data-d="-1" aria-label="Quitar uno a ${esc(p.name)}">−</button>
+      <button type="button" class="step" data-id="${esc(p.id)}" data-d="-1" aria-label="Treu-ne un a ${esc(p.name)}">−</button>
       <input id="in-${esc(p.id)}" data-id="${esc(p.id)}" inputmode="numeric" value="${draft[p.id] || 0}">
-      <button type="button" class="step" data-id="${esc(p.id)}" data-d="1" aria-label="Sumar uno a ${esc(p.name)}">+</button>
+      <button type="button" class="step" data-id="${esc(p.id)}" data-d="1" aria-label="Suma-n'hi un a ${esc(p.name)}">+</button>
     </div>`).join('');
   updateLeft();
 }
@@ -416,7 +416,7 @@ $('partyRows').addEventListener('input', e => {
 function updateLeft() {
   const sum = Object.values(draft).reduce((a, b) => a + (b || 0), 0);
   const el = $('leftCount');
-  el.textContent = sum === TOTAL ? '350, perfecto' : sum < TOTAL ? `Faltan ${TOTAL - sum}` : `Sobran ${sum - TOTAL}`;
+  el.textContent = sum === TOTAL ? '350, perfecte' : sum < TOTAL ? `En falten ${TOTAL - sum}` : `En sobren ${sum - TOTAL}`;
   el.className = 'left' + (sum === TOTAL ? ' done' : sum > TOTAL ? ' over' : '');
   $('saveBtn').disabled = sum !== TOTAL;
 }
@@ -429,23 +429,23 @@ function say(id, text, kind) { const m = $(id); m.textContent = text; m.classNam
 $('betForm').addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('fName').value.trim(), pin = $('fPin').value.trim(), code = $('fCode').value.trim();
-  if (name.length < 2) return say('betMsg', 'Pon tu nombre.', 'err');
-  if (!/^\d{4}$/.test(pin)) return say('betMsg', 'El PIN son 4 números. Apúntatelo para poder cambiarla.', 'err');
+  if (name.length < 2) return say('betMsg', 'Posa el teu nom.', 'err');
+  if (!/^\d{4}$/.test(pin)) return say('betMsg', 'El PIN són 4 números. Apunta-te\'l per poder-la canviar.', 'err');
   $('saveBtn').disabled = true;
-  say('betMsg', 'Guardando…');
+  say('betMsg', 'Desant…');
   try {
     const r = await fetch('/api/bet', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({op: 'save', name, pin, code, seats: draft})});
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || 'Error');
     store.set('name', name); store.set('pin', pin); store.set('code', code);
-    say('betMsg', 'Apuesta guardada. Puedes cambiarla hasta el domingo a las 20:00.', 'ok');
+    say('betMsg', 'Aposta desada. La pots canviar fins diumenge a les 20:00.', 'ok');
     load();
   } catch (err) { say('betMsg', err.message, 'err'); }
   updateLeft();
 });
 $('loadMine').addEventListener('click', async () => {
   const name = $('fName').value.trim(), pin = $('fPin').value.trim();
-  if (!name || !/^\d{4}$/.test(pin)) return say('betMsg', 'Escribe arriba tu nombre y tu PIN.', 'err');
+  if (!name || !/^\d{4}$/.test(pin)) return say('betMsg', 'Escriu a dalt el teu nom i el PIN.', 'err');
   try {
     const r = await fetch('/api/bet', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({op: 'get', name, pin})});
     const j = await r.json();
@@ -453,7 +453,7 @@ $('loadMine').addEventListener('click', async () => {
     S.parties.forEach(p => { draft[p.id] = j.seats[p.id] || 0; const i = $('in-' + p.id); if (i) i.value = draft[p.id]; });
     store.set('name', name); store.set('pin', pin);
     updateLeft(); paintHemi();
-    say('betMsg', 'Esta es tu apuesta. Cámbiala y vuelve a guardar.', 'ok');
+    say('betMsg', 'Aquesta és la teva aposta. Canvia-la i torna-la a desar.', 'ok');
   } catch (err) { say('betMsg', err.message, 'err'); }
 });
 
@@ -469,10 +469,10 @@ function scored() {
 function renderRank() {
   const real = hasResults() ? S.results.seats : null;
   const list = scored();
-  $('rankTitle').textContent = real ? (S.results.escrutado >= 100 ? 'Clasificación final' : 'Así va la porra') : 'Apuestas cerradas';
+  $('rankTitle').textContent = real ? (S.results.escrutado >= 100 ? 'Classificació final' : 'Així va la porra') : 'Apostes tancades';
   $('rankSub').textContent = real
-    ? 'Error = suma de escaños de diferencia en todos los partidos. Empate: más plenos.'
-    : 'Cuando empiece el escrutinio verás el ranking moverse aquí. Toca un nombre para ver su apuesta.';
+    ? 'Error = suma d\'escons de diferència en tots els partits. Empat: més plens.'
+    : 'Quan comenci l\'escrutini veuràs el rànquing moure\'s aquí. Toca un nom per veure la seva aposta.';
   const max = Math.max(1, ...list.map(b => b.err));
   $('rank').innerHTML = list.map((b, i) => {
     const lead = real && i === 0;
@@ -484,9 +484,9 @@ function renderRank() {
     return `<li class="${lead ? 'lead' : ''}"><button type="button" data-id="${esc(b.id)}" aria-expanded="${open.has(b.id)}">
       <span class="pos">${real ? i + 1 : ''}</span>
       <span><span class="who">${esc(b.name)}</span>${real ? `<span class="meter"><i style="width:${Math.max(4, 100 - b.err / max * 96)}%"></i></span>` : ''}</span>
-      <span class="err">${real ? b.err + `<small>${b.hits} ${b.hits === 1 ? 'pleno' : 'plenos'}</small>` : ''}</span>
+      <span class="err">${real ? b.err + `<small>${b.hits} ${b.hits === 1 ? 'ple' : 'plens'}</small>` : ''}</span>
     </button>${det}</li>`;
-  }).join('') || '<li class="muted" style="padding:12px 0">Nadie apostó. Qué grupo.</li>';
+  }).join('') || '<li class="muted" style="padding:12px 0">Ningú ha apostat. Quin grup.</li>';
 }
 $('rank').addEventListener('click', e => {
   const b = e.target.closest('button[data-id]');
@@ -498,7 +498,7 @@ $('rank').addEventListener('click', e => {
 function renderMatrix() {
   const real = hasResults() ? S.results.seats : null;
   const list = scored();
-  const head = `<thead><tr><th>Partido</th>${real ? '<th>Real</th>' : ''}${list.map(b => `<th>${esc(b.name)}</th>`).join('')}</tr></thead>`;
+  const head = `<thead><tr><th>Partit</th>${real ? '<th>Real</th>' : ''}${list.map(b => `<th>${esc(b.name)}</th>`).join('')}</tr></thead>`;
   const body = S.parties.map(p => `<tr><td><i class="dot" style="background:${esc(p.color)};margin-right:6px"></i>${esc(p.name)}</td>${real ? `<td><b>${real[p.id] || 0}</b></td>` : ''}${list.map(b => {
     const v = b.seats[p.id] || 0;
     return `<td class="${real && v === (real[p.id] || 0) ? 'exact' : ''}">${v}</td>`;
@@ -545,9 +545,9 @@ function renderAdmin() {
   aSum();
   $('aBets').innerHTML = d.bets.map(b => `<li style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0">
     <span style="flex:1">${esc(b.name)} <span class="muted">· ${Object.values(b.seats).reduce((x, y) => x + y, 0)} esc.</span></span>
-    <button type="button" data-del="${esc(b.id)}">Borrar</button></li>`).join('') || '<li class="muted">Sin apuestas todavía.</li>';
+    <button type="button" data-del="${esc(b.id)}">Esborra</button></li>`).join('') || '<li class="muted">Encara no hi ha apostes.</li>';
   $('aParties').value = JSON.stringify(d.parties, null, 1);
-  if (d.results?.error) say('aFeedMsg', 'Último intento automático: ' + d.results.error, 'err');
+  if (d.results?.error) say('aFeedMsg', 'Últim intent automàtic: ' + d.results.error, 'err');
 }
 function aSum() {
   let s = 0;
@@ -557,21 +557,21 @@ function aSum() {
 }
 $('aRows').addEventListener('input', aSum);
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', async () => {
-  try { await adm('settings', {mode: b.dataset.mode}); await adminLoad(); say('aFeedMsg', 'Modo: ' + b.textContent, 'ok'); load(); }
+  try { await adm('settings', {mode: b.dataset.mode}); await adminLoad(); say('aFeedMsg', 'Mode: ' + b.textContent, 'ok'); load(); }
   catch (e) { say('aFeedMsg', e.message, 'err'); }
 }));
 $('aTest').addEventListener('click', async () => {
-  say('aFeedMsg', 'Probando…');
+  say('aFeedMsg', 'Provant…');
   try {
     const j = await adm('testFeed', {feedUrl: $('aUrl').value});
     const p = j.parsed;
-    $('aTestOut').textContent = 'Escrutado: ' + p.escrutado + '\n' + Object.entries(p.seats).filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n') + (p.unmatched.length ? '\nSin reconocer (van a Otros): ' + p.unmatched.join(', ') : '');
+    $('aTestOut').textContent = 'Escrutat: ' + p.escrutado + '\n' + Object.entries(p.seats).filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n') + (p.unmatched.length ? '\nNo reconeguts (van a Altres): ' + p.unmatched.join(', ') : '');
     $('aTestOut').classList.remove('hide');
-    say('aFeedMsg', 'Lectura correcta. Si cuadra, guarda la URL.', 'ok');
+    say('aFeedMsg', 'Lectura correcta. Si quadra, desa la URL.', 'ok');
   } catch (e) { $('aTestOut').classList.add('hide'); say('aFeedMsg', e.message, 'err'); }
 });
 $('aSaveUrl').addEventListener('click', async () => {
-  try { await adm('settings', {feedUrl: $('aUrl').value, mode: 'auto'}); await adminLoad(); say('aFeedMsg', 'URL guardada, modo automático.', 'ok'); load(); }
+  try { await adm('settings', {feedUrl: $('aUrl').value, mode: 'auto'}); await adminLoad(); say('aFeedMsg', 'URL desada, mode automàtic.', 'ok'); load(); }
   catch (e) { say('aFeedMsg', e.message, 'err'); }
 });
 $('aSaveRes').addEventListener('click', async () => {
@@ -580,23 +580,23 @@ $('aSaveRes').addEventListener('click', async () => {
   try {
     await adm('results', {seats, escrutado: $('aEsc').value.replace(',', '.')});
     await adm('settings', {mode: 'manual'});
-    await adminLoad(); say('aResMsg', 'Guardado. Todo el mundo lo verá en unos segundos.', 'ok'); load();
+    await adminLoad(); say('aResMsg', 'Desat. Tothom ho veurà en uns segons.', 'ok'); load();
   } catch (e) { say('aResMsg', e.message, 'err'); }
 });
 let armed = '';
 $('aBets').addEventListener('click', async e => {
   const b = e.target.closest('button[data-del]');
   if (!b) return;
-  if (armed !== b.dataset.del) { armed = b.dataset.del; b.textContent = '¿Seguro?'; return; }
-  try { await adm('deleteBet', {id: b.dataset.del}); armed = ''; await adminLoad(); say('aBetMsg', 'Apuesta borrada.', 'ok'); load(); }
+  if (armed !== b.dataset.del) { armed = b.dataset.del; b.textContent = 'Segur?'; return; }
+  try { await adm('deleteBet', {id: b.dataset.del}); armed = ''; await adminLoad(); say('aBetMsg', 'Aposta esborrada.', 'ok'); load(); }
   catch (err) { say('aBetMsg', err.message, 'err'); }
 });
 $('aSaveParties').addEventListener('click', async () => {
-  try { const list = JSON.parse($('aParties').value); await adm('parties', {parties: list}); await adminLoad(); formBuilt = ''; say('aPartyMsg', 'Partidos guardados.', 'ok'); load(); }
+  try { const list = JSON.parse($('aParties').value); await adm('parties', {parties: list}); await adminLoad(); formBuilt = ''; say('aPartyMsg', 'Partits desats.', 'ok'); load(); }
   catch (e) { say('aPartyMsg', e.message, 'err'); }
 });
 $('aResetParties').addEventListener('click', async () => {
-  try { await adm('parties', {reset: true}); await adminLoad(); formBuilt = ''; say('aPartyMsg', 'Lista por defecto restaurada.', 'ok'); load(); }
+  try { await adm('parties', {reset: true}); await adminLoad(); formBuilt = ''; say('aPartyMsg', 'Llista per defecte restaurada.', 'ok'); load(); }
   catch (e) { say('aPartyMsg', e.message, 'err'); }
 });
 

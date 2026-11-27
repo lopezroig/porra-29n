@@ -5,11 +5,11 @@ import { fetchFeed, toNum } from '../lib/feed.js';
 
 // POST { adminCode, action, ... }
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return send(res, 405, { error: 'Usa POST' });
+  if (req.method !== 'POST') return send(res, 405, { error: 'Fes servir POST' });
   const b = readBody(req);
   const code = process.env.ADMIN_CODE;
-  if (!code) return send(res, 403, { error: 'Falta la variable ADMIN_CODE en Vercel' });
-  if (!safeEqual(b.adminCode, code)) return send(res, 403, { error: 'Código de admin incorrecto' });
+  if (!code) return send(res, 403, { error: 'Falta la variable ADMIN_CODE a Vercel' });
+  if (!safeEqual(b.adminCode, code)) return send(res, 403, { error: 'Codi d\'admin incorrecte' });
 
   try {
     const parties = await getParties();
@@ -25,7 +25,7 @@ export default async function handler(req, res) {
           const n = Math.max(0, Math.round(toNum(b.seats?.[p.id]) || 0));
           seats[p.id] = n; sum += n;
         }
-        if (sum > TOTAL_SEATS) return send(res, 400, { error: `Suman ${sum}, más de ${TOTAL_SEATS}` });
+        if (sum > TOTAL_SEATS) return send(res, 400, { error: `Sumen ${sum}, més de ${TOTAL_SEATS}` });
         const esc = Math.max(0, Math.min(100, toNum(b.escrutado) || 0));
         await setJSON('manual', { seats, escrutado: esc, updatedAt: new Date().toISOString() });
         return send(res, 200, { ok: true });
@@ -35,7 +35,7 @@ export default async function handler(req, res) {
         if (b.mode === 'auto' || b.mode === 'manual') s.mode = b.mode;
         if (typeof b.feedUrl === 'string') {
           const u = b.feedUrl.trim();
-          if (u && !/^https:\/\//i.test(u)) return send(res, 400, { error: 'La URL debe empezar por https://' });
+          if (u && !/^https:\/\//i.test(u)) return send(res, 400, { error: 'La URL ha de començar per https://' });
           s.feedUrl = u;
         }
         await setJSON('settings', { mode: s.mode, feedUrl: s.feedUrl });
@@ -56,7 +56,7 @@ export default async function handler(req, res) {
         return send(res, 200, { ok: true, parties: list });
       }
       default:
-        return send(res, 400, { error: 'Acción desconocida' });
+        return send(res, 400, { error: 'Acció desconeguda' });
     }
   } catch (e) {
     send(res, 500, { error: e.message });
