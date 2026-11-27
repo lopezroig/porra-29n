@@ -101,6 +101,10 @@ footer a{color:var(--soft)}
 .seg button[aria-pressed=true]{background:var(--red);color:#fff}
 pre{white-space:pre-wrap;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:220px;overflow:auto}
 .hide{display:none!important}
+.prize{display:flex;gap:14px;align-items:flex-start;margin-top:18px;padding:16px 18px;border-radius:14px;background:color-mix(in srgb,var(--gold) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.prize svg{flex:none;width:52px;height:44px}
+.prize h3{margin:0 0 4px}
+.prize p{margin:0;font-size:15px}
 @media(min-width:861px){.stage>div:first-child{position:sticky;top:16px}}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.score{text-align:left}.detail{padding-left:6px}.prow{grid-template-columns:auto minmax(0,1fr) 44px 58px 44px}}
@@ -158,6 +162,14 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--bg);border:1px solid va
           <h2 id="rankTitle">Rànquing</h2>
           <p class="muted" id="rankSub" style="margin-top:-6px"></p>
           <ol class="rank" id="rank"></ol>
+        </div>
+
+        <div class="prize">
+          <svg viewBox="0 0 52 44" aria-hidden="true"><path d="M6 18C6 8 16 3 26 3s20 5 20 15z" fill="#d98a2b"/><g fill="#fff3c4"><ellipse cx="18" cy="10" rx="1.6" ry="1"/><ellipse cx="27" cy="7" rx="1.6" ry="1"/><ellipse cx="35" cy="11" rx="1.6" ry="1"/><ellipse cx="24" cy="13" rx="1.6" ry="1"/></g><rect x="4" y="19" width="44" height="5" rx="2.5" fill="#6dbb3c"/><rect x="5" y="24" width="42" height="6" rx="3" fill="#6b3a1f"/><path d="M5 30h42l-3 3H8z" fill="#f5c518"/><path d="M6 34h40c0 4-6 7-20 7S6 38 6 34z" fill="#d98a2b"/></svg>
+          <div>
+            <h3>El premi</h3>
+            <p>Oficialment, ningú guanya res: només glòria eterna i un Big Mac, pagat entre tots els perdedors. Si voleu fer el pot més gros, s'accepten bizums voluntaris al Jordi i qui guanyi s'endurà el que s'hagi recaptat. El Big Mac està garantit.</p>
+          </div>
         </div>
 
         <div id="whoWrap" style="margin-top:18px">
