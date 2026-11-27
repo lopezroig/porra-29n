@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { parseFeed } from '../lib/feed.js';
+import { DEFAULT_PARTIES, matchParty } from '../lib/parties.js';
+const P = DEFAULT_PARTIES;
+
+// Nombres típicos del escrutinio
+const cases = { 'PP': 'pp', 'PSOE': 'psoe', 'PSC-PSOE': 'psoe', 'VOX': 'vox', 'ERC-PODEMOS': 'erc', 'JxCAT-JUNTS': 'junts',
+  'EH Bildu': 'bildu', 'EAJ-PNV': 'pnv', 'B.N.G.': 'bng', 'CCa': 'cc', 'UPN': 'upn', 'SALF': 'salf', 'Se Acabó La Fiesta': 'salf',
+  'FRENTE AMPLIO': 'fa', 'COMUNS': 'fa', 'PODEMOS': 'podemos', 'ADELANTE ANDALUCÍA': 'aa', 'PACMA': null };
+for (const [n, id] of Object.entries(cases)) assert.equal(matchParty(n, P), id, n);
+
+// Estructura tipo Ministerio (anidada, strings con coma)
+const feed = { totales: { mesas: { porcentajeEscrutado: '42,35' } }, partidos: [
+  { siglas: 'PP', votos: '7.000.000', diputados: 131 }, { siglas: 'PSOE', votos: '6.100.000', diputados: 108 },
+  { siglas: 'VOX', votos: 1, diputados: '66' }, { siglas: 'FRENTE AMPLIO', diputados: 12 }, { siglas: 'ERC', diputados: 7 },
+  { siglas: 'JxCAT-JUNTS', diputados: 7 }, { siglas: 'EH Bildu', diputados: 6 }, { siglas: 'EAJ-PNV', diputados: 5 },
+  { siglas: 'BNG', diputados: 2 }, { siglas: 'CCa', diputados: 1 }, { siglas: 'UPN', diputados: 1 }, { siglas: 'ADELANTE ANDALUCÍA', diputados: 2 },
+  { siglas: 'TERUEL EXISTE', diputados: 2 }, { siglas: 'PACMA', diputados: 0 } ] };
+const r = parseFeed(feed, P);
+assert.equal(r.escrutado, 42.35);
+assert.equal(r.seats.pp, 131); assert.equal(r.seats.vox, 66); assert.equal(r.seats.otros, 2);
+assert.equal(Object.values(r.seats).reduce((a, b) => a + b, 0), 350);
+assert.deepEqual(r.unmatched, ['TERUEL EXISTE (2)']);
+
+// Formato propio
+const own = parseFeed({ seats: { pp: 130, psoe: 110 }, escrutado: 12 }, P);
+assert.equal(own.seats.psoe, 110); assert.equal(own.escrutado, 12);
+
+// Sin datos útiles
+assert.throws(() => parseFeed({ a: [{ x: 1 }] }, P));
+console.log('feed tests ok');

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porra 29-N</title>
+<meta name="description" content="La porra de las generales del 29-N: apuesta los escaños y sigue el ranking en directo con el escrutinio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 26a14 14 0 0 1 28 0h-7a7 7 0 0 0-14 0z' fill='%23a3122a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: noche electoral entre amigos, rótulo de tele con picardía, sin solemnidad.
+IDEA: el grafismo de una noche electoral en la tele: hemiciclo grande, marcador, ranking que se reordena.
+PICTURE: el hemiciclo de 350 escaños que refleja tu apuesta, la media del grupo o el escrutinio real.
+COLOUR and TYPE: rojo terciopelo del Congreso como franja, blanco o noche, oro para quien va ganando; los colores de los partidos. Barlow Condensed + Barlow.
+LAYOUT: franja roja con título y marcador; hemiciclo y panel (formulario o ranking) lado a lado; tabla de apuestas debajo.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131216);--panel:light-dark(#f3f2f0,#1d1b21);--line:light-dark(#dedbd6,#2f2c34);
+--ink:light-dark(#17161a,#f2f0ed);--soft:light-dark(#5d5a62,#aaa5ae);
+--red:#a3122a;--red2:#7d0b1f;--gold:#e0a400;--ok:#1f8a4c;--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:.005em}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:30px;line-height:1.1;margin:0 0 12px}
+h3{font-size:21px;margin:0 0 8px}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--red);color:#fff;background-image:linear-gradient(180deg,#b3182f 0,var(--red) 55%,var(--red2) 100%)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.top p{margin:6px 0 0;color:#ffd9de}
+.score{text-align:right}
+.score b{display:block;font:700 clamp(40px,7vw,64px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.score span{color:#ffd9de;font-size:15px}
+.bar{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .6s}
+.stage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.fig{position:relative;width:100%;aspect-ratio:2/1.08}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.seat{transition:fill .5s,stroke .5s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:15px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.legend b{font-family:"Barlow Condensed";font-size:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.muted{color:var(--soft)}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px}
+.prow{display:grid;grid-template-columns:auto minmax(0,1fr) 44px 64px 44px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow input{text-align:center;padding:8px 4px;font:600 19px "Barlow Condensed";font-variant-numeric:tabular-nums}
+button{font:600 16px Barlow,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer}
+button.step{padding:0;font-size:22px;line-height:1}
+button.primary{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.link{border:0;background:none;padding:6px 0;text-decoration:underline;color:var(--soft);min-height:auto}
+.sticky{position:sticky;bottom:0;background:var(--panel);padding:12px 0 2px;margin-top:8px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.left{font:700 22px "Barlow Condensed";font-variant-numeric:tabular-nums}
+.left.done{color:var(--ok)}.left.over{color:var(--bad)}
+.msg{min-height:1.5em;margin:8px 0 0;font-weight:500}
+.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:500}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{border-bottom:1px solid var(--line)}
+.rank button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;cursor:pointer;min-height:56px}
+.rank .pos{font:700 30px/1 "Barlow Condensed";text-align:center;color:var(--soft);font-variant-numeric:tabular-nums}
+.rank li.lead .pos{color:var(--gold)}
+.rank li.lead{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 16%,transparent),transparent 70%)}
+.rank .who{font-weight:600;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .meter{height:5px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}
+.rank .meter i{display:block;height:100%;background:var(--red)}
+.rank li.lead .meter i{background:var(--gold)}
+.rank .err{text-align:right;font:700 26px/1 "Barlow Condensed";font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank .err small{display:block;font:500 13px Barlow;color:var(--soft)}
+.detail{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 14px;padding:0 6px 14px 58px;font-size:15px}
+.detail span{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.hit{color:var(--ok);font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+thead th{font:600 16px "Barlow Condensed";color:var(--soft)}
+tr.real td{font-weight:700;background:var(--panel)}
+tr.real td:first-child{background:var(--panel)}
+td.exact{color:var(--ok);font-weight:700}
+.note{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+footer a{color:var(--soft)}
+#admin{display:none}
+#admin.show{display:block}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+pre{white-space:pre-wrap;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:220px;overflow:auto}
+.hide{display:none!important}
+@media(min-width:861px){.stage>div:first-child{position:sticky;top:16px}}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.score{text-align:left}.detail{padding-left:6px}.prow{grid-template-columns:auto minmax(0,1fr) 44px 58px 44px}}
+@media(prefers-reduced-motion:reduce){.seat,.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top band">
+  <div class="wrap">
+    <div>
+      <h1>La porra del 29-N</h1>
+      <p>Generales al Congreso · 350 escaños · gana quien menos se equivoque</p>
+    </div>
+    <div class="score" aria-live="polite">
+      <b id="bigNum">…</b>
+      <span id="bigLabel">Cargando</span>
+      <div class="bar"><i id="scrBar"></i></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap stage">
+      <div>
+        <div class="fig" id="fig"><svg id="hemi" role="img" aria-label="Hemiciclo del Congreso"></svg></div>
+        <div class="legend" id="legend"></div>
+        <p class="note" id="figNote"></p>
+      </div>
+
+      <div>
+        <!-- Formulario: abierto hasta el cierre -->
+        <div class="card" id="betCard">
+          <h2>Tu apuesta</h2>
+          <p class="muted" style="margin-top:-6px">Reparte los 350 escaños. Con tu nombre y un PIN de 4 números puedes cambiarla hasta el domingo a las 20:00.</p>
+          <form id="betForm" novalidate>
+            <div class="row3">
+              <div><label for="fName">Nombre</label><input id="fName" maxlength="24" autocomplete="nickname" required></div>
+              <div><label for="fPin">PIN</label><input id="fPin" inputmode="numeric" pattern="\d{4}" maxlength="4" autocomplete="off" required></div>
+              <div id="codeWrap"><label for="fCode">Código del grupo</label><input id="fCode" autocomplete="off"></div>
+            </div>
+            <div id="partyRows"></div>
+            <div class="sticky">
+              <span class="left" id="leftCount">Faltan 350</span>
+              <button class="primary" id="saveBtn" type="submit" disabled>Guardar apuesta</button>
+            </div>
+            <p class="msg" id="betMsg" role="status"></p>
+            <button class="link" type="button" id="loadMine">¿Ya apostaste? Carga tu apuesta con tu nombre y PIN</button>
+          </form>
+        </div>
+
+        <!-- Ranking: tras el cierre -->
+        <div class="card hide" id="rankCard">
+          <h2 id="rankTitle">Ranking</h2>
+          <p class="muted" id="rankSub" style="margin-top:-6px"></p>
+          <ol class="rank" id="rank"></ol>
+        </div>
+
+        <div id="whoWrap" style="margin-top:18px">
+          <h3 id="whoTitle">Ya han apostado</h3>
+          <ul class="chips" id="who"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band hide" id="tableBand" style="padding-top:0">
+    <div class="wrap">
+      <h2>Todas las apuestas</h2>
+      <p class="muted" style="margin-top:-6px">En verde, los plenos. La fila de arriba es el escrutinio actual.</p>
+      <div class="scroll"><table id="matrix"></table></div>
+    </div>
+  </section>
+
+  <!-- Panel de admin: /#admin -->
+  <section class="band" id="admin">
+    <div class="wrap">
+      <h2>Panel de admin</h2>
+      <div class="card" id="adminLogin" style="max-width:420px">
+        <label for="aCode">Código de admin</label>
+        <input id="aCode" type="password" autocomplete="current-password">
+        <p><button class="primary" id="aEnter" type="button">Entrar</button></p>
+        <p class="msg" id="aLoginMsg" role="status"></p>
+      </div>
+      <div class="agrid hide" id="adminBody">
+        <div class="card">
+          <h3>Escrutinio</h3>
+          <div class="seg" role="group" aria-label="Origen de los resultados">
+            <button type="button" data-mode="auto" aria-pressed="false">Automático</button>
+            <button type="button" data-mode="manual" aria-pressed="false">Manual</button>
+          </div>
+          <p class="note">Automático lee el JSON del Ministerio cada 20 s. Si falla, se queda con el último dato bueno o con el manual.</p>
+          <label for="aUrl">URL del JSON de resultados</label>
+          <input id="aUrl" placeholder="https://…">
+          <p style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="aTest">Probar</button><button type="button" class="primary" id="aSaveUrl">Guardar URL</button></p>
+          <pre id="aTestOut" class="hide"></pre>
+          <p class="msg" id="aFeedMsg" role="status"></p>
+        </div>
+        <div class="card">
+          <h3>Resultados a mano</h3>
+          <div id="aRows"></div>
+          <label for="aEsc" style="margin-top:10px">% escrutado</label>
+          <input id="aEsc" inputmode="decimal">
+          <div class="sticky"><span class="left" id="aSum">0 / 350</span><button class="primary" type="button" id="aSaveRes">Guardar y pasar a manual</button></div>
+          <p class="msg" id="aResMsg" role="status"></p>
+        </div>
+        <div class="card">
+          <h3>Apuestas</h3>
+          <ul class="rank" id="aBets"></ul>
+          <p class="msg" id="aBetMsg" role="status"></p>
+        </div>
+        <div class="card">
+          <h3>Partidos</h3>
+          <p class="note">Lista en JSON: id, name, color, pos (0 izquierda, 100 derecha) y aliases para reconocerlos en el escrutinio. Cámbiala antes de que nadie apueste.</p>
+          <textarea id="aParties" rows="10" spellcheck="false"></textarea>
+          <p style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="primary" id="aSaveParties">Guardar partidos</button><button type="button" id="aResetParties">Restaurar por defecto</button></p>
+          <p class="msg" id="aPartyMsg" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band" style="padding-block:20px">
+  <div class="wrap">
+    <span>Escaños según el escrutinio provisional. Sin valor oficial, solo honor.</span>
+    <a href="#admin">Admin</a>
+  </div>
+</footer>
+
+<script>
+{
+const TOTAL = 350;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtTime = iso => new Intl.DateTimeFormat('es-ES', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Madrid'}).format(new Date(iso));
+const pct = n => (Math.round(n * 100) / 100).toLocaleString('es-ES', {maximumFractionDigits:2}) + '%';
+const store = {
+  get(k){ try { return localStorage.getItem('porra29n:' + k) || ''; } catch { return ''; } },
+  set(k, v){ try { localStorage.setItem('porra29n:' + k, v); } catch {} }
+};
+
+let S = null;            // último estado del servidor
+let draft = {};          // apuesta que se está escribiendo
+let open = new Set();    // filas del ranking desplegadas
+let timer = null;
+let formBuilt = '';
+
+/* ---------- Hemiciclo ---------- */
+const svg = $('hemi');
+let seatsLayout = [];
+function layout(W, H) {
+  const rows = 10, r0 = 0.4;
+  const R = Math.min((W - 8) / 2 / 1.03, (H - 4) / 1.03);
+  const cx = W / 2, cy = H - R * 0.03 - 2;
+  const radii = Array.from({length: rows}, (_, i) => r0 + (1 - r0) * i / (rows - 1));
+  const sumR = radii.reduce((a, b) => a + b, 0);
+  let counts = radii.map(r => Math.floor(TOTAL * r / sumR));
+  let rest = TOTAL - counts.reduce((a, b) => a + b, 0);
+  for (let i = rows - 1; rest > 0; i = (i - 1 + rows) % rows, rest--) counts[i]++;
+  const pts = [];
+  radii.forEach((r, i) => {
+    const n = counts[i];
+    for (let j = 0; j < n; j++) {
+      const th = Math.PI - Math.PI * j / (n - 1);
+      pts.push({th, r, x: cx + Math.cos(th) * r * R, y: cy - Math.sin(th) * r * R});
+    }
+  });
+  pts.sort((a, b) => b.th - a.th || a.r - b.r);
+  return {pts, dot: R * 0.027, cx, cy, R};
+}
+function drawHemi() {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !H) return;
+  const L = layout(W, H);
+  seatsLayout = L.pts;
+  const center = `<text x="${L.cx}" y="${L.cy - L.R * 0.13}" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="${Math.max(22, L.R * 0.13)}" fill="currentColor" id="hNum"></text>
+    <text x="${L.cx}" y="${L.cy - L.R * 0.02}" text-anchor="middle" font-family="Barlow" font-size="${Math.max(13, L.R * 0.052)}" fill="currentColor" opacity=".7" id="hLab"></text>`;
+  svg.innerHTML = L.pts.map((p, i) => `<circle class="seat" id="s${i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${L.dot.toFixed(1)}"/>`).join('') + center;
+  paintHemi();
+}
+const ro = new ResizeObserver(drawHemi);
+ro.observe(svg);
+
+function hemiSource() {
+  if (!S) return {seats: {}, num: '', lab: ''};
+  if (!S.closed) {
+    const sum = Object.values(draft).reduce((a, b) => a + (b || 0), 0);
+    return {seats: draft, num: sum + '/' + TOTAL, lab: 'tu apuesta'};
+  }
+  if (hasResults()) return {seats: S.results.seats, num: pct(S.results.escrutado || 0), lab: 'escrutado'};
+  const bets = S.bets.filter(b => b.seats);
+  if (!bets.length) return {seats: {}, num: '0', lab: 'apuestas'};
+  const avg = {};
+  S.parties.forEach(p => avg[p.id] = bets.reduce((a, b) => a + (b.seats[p.id] || 0), 0) / bets.length);
+  return {seats: roundTo350(avg), num: bets.length, lab: 'media del grupo'};
+}
+function roundTo350(avg) {
+  const ids = Object.keys(avg);
+  const fl = Object.fromEntries(ids.map(k => [k, Math.floor(avg[k])]));
+  let rest = TOTAL - ids.reduce((a, k) => a + fl[k], 0);
+  ids.sort((a, b) => (avg[b] - Math.floor(avg[b])) - (avg[a] - Math.floor(avg[a])));
+  for (const k of ids) { if (rest <= 0) break; fl[k]++; rest--; }
+  return fl;
+}
+function paintHemi() {
+  if (!S || !seatsLayout.length) return;
+  const src = hemiSource();
+  const order = [...S.parties].sort((a, b) => a.pos - b.pos);
+  const fills = [];
+  for (const p of order) for (let k = 0; k < (src.seats[p.id] || 0) && fills.length < TOTAL; k++) fills.push(p.color);
+  seatsLayout.forEach((_, i) => {
+    const c = document.getElementById('s' + i);
+    if (!c) return;
+    if (fills[i]) { c.style.fill = fills[i]; c.style.stroke = 'none'; }
+    else { c.style.fill = 'transparent'; c.style.stroke = 'var(--line)'; c.style.strokeWidth = '1.5'; }
+  });
+  const n = $('hNum'), l = $('hLab');
+  if (n) n.textContent = src.num;
+  if (l) l.textContent = src.lab;
+  $('legend').innerHTML = S.parties.filter(p => src.seats[p.id]).sort((a, b) => (src.seats[b.id] || 0) - (src.seats[a.id] || 0))
+    .map(p => `<span><i class="dot" style="background:${esc(p.color)}"></i>${esc(p.name)} <b>${src.seats[p.id]}</b></span>`).join('');
+  $('hemi').setAttribute('aria-label', 'Hemiciclo: ' + S.parties.map(p => p.name + ' ' + (src.seats[p.id] || 0)).join(', '));
+}
+
+/* ---------- Estado ---------- */
+const hasResults = () => S && S.results && S.results.seats && Object.values(S.results.seats).some(v => v > 0);
+
+async function load() {
+  try {
+    const r = await fetch('/api/state', {cache: 'no-store'});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || r.status);
+    S = j;
+    render();
+  } catch (e) {
+    $('bigLabel').textContent = 'No se puede conectar. Reintentando…';
+  }
+  clearTimeout(timer);
+  timer = setTimeout(load, S && S.closed ? 15000 : 60000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+
+function countdown() {
+  const ms = Date.parse(S.deadline) - Date.now();
+  if (ms <= 0) return 'cerrado';
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  return d ? `${d} d ${h} h` : h ? `${h} h ${m} min` : `${m} min`;
+}
+
+function render() {
+  const closed = S.closed || Date.parse(S.deadline) <= Date.now();
+  if (closed && !S.closed) { S.closed = true; load(); return; }
+  // Marcador
+  if (!closed) {
+    $('bigNum').textContent = countdown();
+    $('bigLabel').textContent = 'para cerrar apuestas · domingo 20:00';
+    $('scrBar').style.width = '0';
+  } else if (hasResults()) {
+    $('bigNum').textContent = pct(S.results.escrutado || 0);
+    $('bigLabel').textContent = 'escrutado · actualizado ' + fmtTime(S.results.updatedAt) + (S.results.stale ? ' (dato anterior)' : '');
+    $('scrBar').style.width = Math.min(100, S.results.escrutado || 0) + '%';
+  } else {
+    $('bigNum').textContent = S.bets.length + (S.bets.length === 1 ? ' apuesta' : ' apuestas');
+    $('bigLabel').textContent = 'cerradas · el escrutinio empieza tras las 20:00';
+    $('scrBar').style.width = '0';
+  }
+  $('betCard').classList.toggle('hide', closed);
+  $('rankCard').classList.toggle('hide', !closed);
+  $('tableBand').classList.toggle('hide', !closed || !S.bets.length);
+  $('codeWrap').classList.toggle('hide', !S.groupCode);
+  $('figNote').textContent = !closed ? 'El hemiciclo se mueve con tu apuesta.' : hasResults() ? 'Escaños del escrutinio provisional.' : 'Media de todas las apuestas.';
+  // Quién ha apostado
+  $('whoTitle').textContent = closed ? 'Participantes' : `Ya han apostado (${S.bets.length})`;
+  $('who').innerHTML = S.bets.length ? S.bets.map(b => `<li>${esc(b.name)}</li>`).join('') : '<li class="muted">Nadie todavía. Estrénala tú.</li>';
+  $('whoWrap').classList.toggle('hide', closed && S.bets.length > 0);
+  if (!closed) buildForm(); else { renderRank(); renderMatrix(); }
+  paintHemi();
+}
+
+/* ---------- Formulario ---------- */
+function buildForm() {
+  const key = S.parties.map(p => p.id).join(',');
+  if (formBuilt === key) return;
+  formBuilt = key;
+  S.parties.forEach(p => { if (draft[p.id] == null) draft[p.id] = 0; });
+  $('partyRows').innerHTML = S.parties.map(p => `
+    <div class="prow">
+      <i class="dot" style="background:${esc(p.color)}"></i>
+      <label for="in-${esc(p.id)}" style="margin:0;font-weight:500">${esc(p.name)}</label>
+      <button type="button" class="step" data-id="${esc(p.id)}" data-d="-1" aria-label="Quitar uno a ${esc(p.name)}">−</button>
+      <input id="in-${esc(p.id)}" data-id="${esc(p.id)}" inputmode="numeric" value="${draft[p.id] || 0}">
+      <button type="button" class="step" data-id="${esc(p.id)}" data-d="1" aria-label="Sumar uno a ${esc(p.name)}">+</button>
+    </div>`).join('');
+  updateLeft();
+}
+$('partyRows').addEventListener('click', e => {
+  const b = e.target.closest('button.step');
+  if (!b) return;
+  const id = b.dataset.id;
+  draft[id] = Math.max(0, Math.min(TOTAL, (draft[id] || 0) + Number(b.dataset.d)));
+  $('in-' + id).value = draft[id];
+  updateLeft(); paintHemi();
+});
+$('partyRows').addEventListener('input', e => {
+  const i = e.target.closest('input[data-id]');
+  if (!i) return;
+  const n = parseInt(i.value.replace(/\D/g, ''), 10);
+  draft[i.dataset.id] = Number.isFinite(n) ? Math.min(TOTAL, n) : 0;
+  updateLeft(); paintHemi();
+});
+function updateLeft() {
+  const sum = Object.values(draft).reduce((a, b) => a + (b || 0), 0);
+  const el = $('leftCount');
+  el.textContent = sum === TOTAL ? '350, perfecto' : sum < TOTAL ? `Faltan ${TOTAL - sum}` : `Sobran ${sum - TOTAL}`;
+  el.className = 'left' + (sum === TOTAL ? ' done' : sum > TOTAL ? ' over' : '');
+  $('saveBtn').disabled = sum !== TOTAL;
+}
+$('fName').value = store.get('name');
+$('fPin').value = store.get('pin');
+$('fCode').value = store.get('code');
+
+function say(id, text, kind) { const m = $(id); m.textContent = text; m.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+$('betForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('fName').value.trim(), pin = $('fPin').value.trim(), code = $('fCode').value.trim();
+  if (name.length < 2) return say('betMsg', 'Pon tu nombre.', 'err');
+  if (!/^\d{4}$/.test(pin)) return say('betMsg', 'El PIN son 4 números. Apúntatelo para poder cambiarla.', 'err');
+  $('saveBtn').disabled = true;
+  say('betMsg', 'Guardando…');
+  try {
+    const r = await fetch('/api/bet', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({op: 'save', name, pin, code, seats: draft})});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'Error');
+    store.set('name', name); store.set('pin', pin); store.set('code', code);
+    say('betMsg', 'Apuesta guardada. Puedes cambiarla hasta el domingo a las 20:00.', 'ok');
+    load();
+  } catch (err) { say('betMsg', err.message, 'err'); }
+  updateLeft();
+});
+$('loadMine').addEventListener('click', async () => {
+  const name = $('fName').value.trim(), pin = $('fPin').value.trim();
+  if (!name || !/^\d{4}$/.test(pin)) return say('betMsg', 'Escribe arriba tu nombre y tu PIN.', 'err');
+  try {
+    const r = await fetch('/api/bet', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({op: 'get', name, pin})});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'Error');
+    S.parties.forEach(p => { draft[p.id] = j.seats[p.id] || 0; const i = $('in-' + p.id); if (i) i.value = draft[p.id]; });
+    store.set('name', name); store.set('pin', pin);
+    updateLeft(); paintHemi();
+    say('betMsg', 'Esta es tu apuesta. Cámbiala y vuelve a guardar.', 'ok');
+  } catch (err) { say('betMsg', err.message, 'err'); }
+});
+
+/* ---------- Ranking ---------- */
+function scored() {
+  const real = hasResults() ? S.results.seats : null;
+  return S.bets.filter(b => b.seats).map(b => {
+    let err = 0, hits = 0;
+    if (real) S.parties.forEach(p => { const d = Math.abs((b.seats[p.id] || 0) - (real[p.id] || 0)); err += d; if (!d) hits++; });
+    return {...b, err, hits};
+  }).sort((a, b) => real ? a.err - b.err || b.hits - a.hits || String(a.at).localeCompare(String(b.at)) : a.name.localeCompare(b.name, 'es'));
+}
+function renderRank() {
+  const real = hasResults() ? S.results.seats : null;
+  const list = scored();
+  $('rankTitle').textContent = real ? (S.results.escrutado >= 100 ? 'Clasificación final' : 'Así va la porra') : 'Apuestas cerradas';
+  $('rankSub').textContent = real
+    ? 'Error = suma de escaños de diferencia en todos los partidos. Empate: más plenos.'
+    : 'Cuando empiece el escrutinio verás el ranking moverse aquí. Toca un nombre para ver su apuesta.';
+  const max = Math.max(1, ...list.map(b => b.err));
+  $('rank').innerHTML = list.map((b, i) => {
+    const lead = real && i === 0;
+    const det = open.has(b.id) ? `<div class="detail">${S.parties.map(p => {
+      const v = b.seats[p.id] || 0, rv = real ? (real[p.id] || 0) : null;
+      const d = rv == null ? '' : v === rv ? ' <span class="hit">✓</span>' : ` <span class="muted">(${v - rv > 0 ? '+' : ''}${v - rv})</span>`;
+      return `<span><span>${esc(p.name)}</span><span>${v}${d}</span></span>`;
+    }).join('')}</div>` : '';
+    return `<li class="${lead ? 'lead' : ''}"><button type="button" data-id="${esc(b.id)}" aria-expanded="${open.has(b.id)}">
+      <span class="pos">${real ? i + 1 : ''}</span>
+      <span><span class="who">${esc(b.name)}</span>${real ? `<span class="meter"><i style="width:${Math.max(4, 100 - b.err / max * 96)}%"></i></span>` : ''}</span>
+      <span class="err">${real ? b.err + `<small>${b.hits} ${b.hits === 1 ? 'pleno' : 'plenos'}</small>` : ''}</span>
+    </button>${det}</li>`;
+  }).join('') || '<li class="muted" style="padding:12px 0">Nadie apostó. Qué grupo.</li>';
+}
+$('rank').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (!b) return;
+  open.has(b.dataset.id) ? open.delete(b.dataset.id) : open.add(b.dataset.id);
+  renderRank();
+});
+
+function renderMatrix() {
+  const real = hasResults() ? S.results.seats : null;
+  const list = scored();
+  const head = `<thead><tr><th>Partido</th>${real ? '<th>Real</th>' : ''}${list.map(b => `<th>${esc(b.name)}</th>`).join('')}</tr></thead>`;
+  const body = S.parties.map(p => `<tr><td><i class="dot" style="background:${esc(p.color)};margin-right:6px"></i>${esc(p.name)}</td>${real ? `<td><b>${real[p.id] || 0}</b></td>` : ''}${list.map(b => {
+    const v = b.seats[p.id] || 0;
+    return `<td class="${real && v === (real[p.id] || 0) ? 'exact' : ''}">${v}</td>`;
+  }).join('')}</tr>`).join('');
+  const foot = real ? `<tr class="real"><td>Error</td><td></td>${list.map(b => `<td>${b.err}</td>`).join('')}</tr>` : '';
+  $('matrix').innerHTML = head + '<tbody>' + body + foot + '</tbody>';
+}
+
+/* ---------- Admin ---------- */
+let A = {code: '', data: null};
+function showAdmin() { $('admin').classList.toggle('show', location.hash === '#admin'); if (location.hash === '#admin') $('admin').scrollIntoView(); }
+window.addEventListener('hashchange', showAdmin);
+showAdmin();
+try { A.code = sessionStorage.getItem('porra29n:admin') || ''; } catch {}
+
+async function adm(action, extra = {}) {
+  const r = await fetch('/api/admin', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({adminCode: A.code, action, ...extra})});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || 'Error');
+  return j;
+}
+async function adminLoad() {
+  try {
+    A.data = await adm('load');
+    try { sessionStorage.setItem('porra29n:admin', A.code); } catch {}
+    $('adminLogin').classList.add('hide');
+    $('adminBody').classList.remove('hide');
+    renderAdmin();
+  } catch (e) { say('aLoginMsg', e.message, 'err'); }
+}
+$('aEnter').addEventListener('click', () => { A.code = $('aCode').value; adminLoad(); });
+$('aCode').addEventListener('keydown', e => { if (e.key === 'Enter') { A.code = $('aCode').value; adminLoad(); } });
+if (A.code && location.hash === '#admin') adminLoad();
+
+function renderAdmin() {
+  const d = A.data;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === d.settings.mode)));
+  $('aUrl').value = d.settings.feedUrl || '';
+  const base = d.manual?.seats || d.results?.seats || {};
+  $('aRows').innerHTML = d.parties.map(p => `<div class="prow" style="grid-template-columns:auto minmax(0,1fr) 80px">
+    <i class="dot" style="background:${esc(p.color)}"></i><label for="am-${esc(p.id)}" style="margin:0;font-weight:500">${esc(p.name)}</label>
+    <input id="am-${esc(p.id)}" data-id="${esc(p.id)}" inputmode="numeric" value="${base[p.id] || 0}"></div>`).join('');
+  $('aEsc').value = d.manual?.escrutado ?? d.results?.escrutado ?? 0;
+  aSum();
+  $('aBets').innerHTML = d.bets.map(b => `<li style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0">
+    <span style="flex:1">${esc(b.name)} <span class="muted">· ${Object.values(b.seats).reduce((x, y) => x + y, 0)} esc.</span></span>
+    <button type="button" data-del="${esc(b.id)}">Borrar</button></li>`).join('') || '<li class="muted">Sin apuestas todavía.</li>';
+  $('aParties').value = JSON.stringify(d.parties, null, 1);
+  if (d.results?.error) say('aFeedMsg', 'Último intento automático: ' + d.results.error, 'err');
+}
+function aSum() {
+  let s = 0;
+  document.querySelectorAll('#aRows input').forEach(i => s += parseInt(i.value, 10) || 0);
+  $('aSum').textContent = s + ' / 350';
+  $('aSum').className = 'left' + (s === TOTAL ? ' done' : s > TOTAL ? ' over' : '');
+}
+$('aRows').addEventListener('input', aSum);
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', async () => {
+  try { await adm('settings', {mode: b.dataset.mode}); await adminLoad(); say('aFeedMsg', 'Modo: ' + b.textContent, 'ok'); load(); }
+  catch (e) { say('aFeedMsg', e.message, 'err'); }
+}));
+$('aTest').addEventListener('click', async () => {
+  say('aFeedMsg', 'Probando…');
+  try {
+    const j = await adm('testFeed', {feedUrl: $('aUrl').value});
+    const p = j.parsed;
+    $('aTestOut').textContent = 'Escrutado: ' + p.escrutado + '\n' + Object.entries(p.seats).filter(([, v]) => v).map(([k, v]) => k + ': ' + v).join('\n') + (p.unmatched.length ? '\nSin reconocer (van a Otros): ' + p.unmatched.join(', ') : '');
+    $('aTestOut').classList.remove('hide');
+    say('aFeedMsg', 'Lectura correcta. Si cuadra, guarda la URL.', 'ok');
+  } catch (e) { $('aTestOut').classList.add('hide'); say('aFeedMsg', e.message, 'err'); }
+});
+$('aSaveUrl').addEventListener('click', async () => {
+  try { await adm('settings', {feedUrl: $('aUrl').value, mode: 'auto'}); await adminLoad(); say('aFeedMsg', 'URL guardada, modo automático.', 'ok'); load(); }
+  catch (e) { say('aFeedMsg', e.message, 'err'); }
+});
+$('aSaveRes').addEventListener('click', async () => {
+  const seats = {};
+  document.querySelectorAll('#aRows input').forEach(i => seats[i.dataset.id] = parseInt(i.value, 10) || 0);
+  try {
+    await adm('results', {seats, escrutado: $('aEsc').value.replace(',', '.')});
+    await adm('settings', {mode: 'manual'});
+    await adminLoad(); say('aResMsg', 'Guardado. Todo el mundo lo verá en unos segundos.', 'ok'); load();
+  } catch (e) { say('aResMsg', e.message, 'err'); }
+});
+let armed = '';
+$('aBets').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-del]');
+  if (!b) return;
+  if (armed !== b.dataset.del) { armed = b.dataset.del; b.textContent = '¿Seguro?'; return; }
+  try { await adm('deleteBet', {id: b.dataset.del}); armed = ''; await adminLoad(); say('aBetMsg', 'Apuesta borrada.', 'ok'); load(); }
+  catch (err) { say('aBetMsg', err.message, 'err'); }
+});
+$('aSaveParties').addEventListener('click', async () => {
+  try { const list = JSON.parse($('aParties').value); await adm('parties', {parties: list}); await adminLoad(); formBuilt = ''; say('aPartyMsg', 'Partidos guardados.', 'ok'); load(); }
+  catch (e) { say('aPartyMsg', e.message, 'err'); }
+});
+$('aResetParties').addEventListener('click', async () => {
+  try { await adm('parties', {reset: true}); await adminLoad(); formBuilt = ''; say('aPartyMsg', 'Lista por defecto restaurada.', 'ok'); load(); }
+  catch (e) { say('aPartyMsg', e.message, 'err'); }
+});
+
+setInterval(() => { if (S && !S.closed) render(); }, 30000);
+load();
+}
+</script>
+</body>
+</html>

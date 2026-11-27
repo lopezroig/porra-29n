@@ -1,0 +1,11 @@
+{
+  "name": "porra-29n",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Porra de las elecciones generales del 29-N con resultados en directo",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node test/feed.test.js"
+  }
+}
