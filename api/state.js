@@ -1,7 +1,6 @@
 import { send, getParties, getResults, getBets, isClosed, deadline, hasStore } from '../lib/core.js';
 
-// Estado público. Antes del cierre solo se ven los nombres de quien ha apostado,
-// no sus números, para que nadie copie.
+// Estat públic: totes les apostes són visibles en tot moment.
 export default async function handler(req, res) {
   try {
     const parties = await getParties();
@@ -14,7 +13,7 @@ export default async function handler(req, res) {
       store: hasStore,
       groupCode: Boolean(process.env.GROUP_CODE),
       parties: parties.map(({ id, name, color, pos }) => ({ id, name, color, pos })),
-      bets: bets.map(b => (closed ? b : { id: b.id, name: b.name, at: b.at })),
+      bets,
       results
     });
   } catch (e) {
