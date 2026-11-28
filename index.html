@@ -69,6 +69,7 @@ button.link{border:0;background:none;padding:6px 0;text-decoration:underline;col
 .peek{margin-top:22px}.peek h3{margin-bottom:2px}
 .chips button{border-radius:99px;min-height:40px;padding:6px 14px;font-weight:500;background:var(--panel)}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button.back{background:none;border-style:dashed;color:var(--soft)}
 .rank{list-style:none;margin:0;padding:0}
 .rank li{border-bottom:1px solid var(--line)}
 .rank button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;cursor:pointer;min-height:56px}
@@ -412,16 +413,17 @@ function render() {
 
 function renderPeek(closed) {
   if (viewing && !S.bets.some(b => b.id === viewing)) viewing = '';
-  const base = !closed ? 'La meva aposta' : hasResults() ? 'Escrutini' : 'Mitjana';
+  const base = !closed ? 'Tornar a la teva aposta' : hasResults() ? 'Tornar a l\'escrutini' : 'Tornar a la mitjana';
   $('peekTitle').textContent = `Les apostes (${S.bets.length})`;
   $('peek').innerHTML = S.bets.length
-    ? `<button type="button" data-v="" aria-pressed="${!viewing}">${base}</button>` + S.bets.map(b => `<button type="button" data-v="${esc(b.id)}" aria-pressed="${viewing === b.id}">${esc(b.name)}</button>`).join('')
+    ? S.bets.map(b => `<button type="button" data-v="${esc(b.id)}" aria-pressed="${viewing === b.id}">${esc(b.name)}</button>`).join('')
+      + (viewing ? `<button type="button" class="back" data-v="">← ${base}</button>` : '')
     : '<span class="muted">Encara ningú. Estrena-la tu.</span>';
 }
 $('peek').addEventListener('click', e => {
   const b = e.target.closest('button[data-v]');
   if (!b) return;
-  viewing = b.dataset.v;
+  viewing = b.dataset.v === viewing ? '' : b.dataset.v;
   renderPeek(S.closed);
   paintHemi();
   const v = S.bets.find(x => x.id === viewing);
