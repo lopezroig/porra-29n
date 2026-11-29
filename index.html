@@ -518,7 +518,7 @@ function scored() {
 function renderRank() {
   const real = hasResults() ? S.results.seats : null;
   const list = scored();
-  $('rankTitle').textContent = real ? (S.results.escrutado >= 100 ? 'Classificació final' : 'Així va la porra') : 'Apostes tancades';
+  $('rankTitle').textContent = real ? (S.results.escrutado >= 99.9 ? 'Classificació final' : 'Així va la porra') : 'Apostes tancades';
   $('rankSub').textContent = real
     ? 'Error = suma d\'escons de diferència en tots els partits. Empat: més plens.'
     : 'Quan comenci l\'escrutini veuràs el rànquing moure\'s aquí. Toca un nom per veure la seva aposta.';
