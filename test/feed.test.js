@@ -29,3 +29,18 @@ assert.equal(own.seats.psoe, 110); assert.equal(own.escrutado, 12);
 // Sin datos útiles
 assert.throws(() => parseFeed({ a: [{ x: 1 }] }, P));
 console.log('feed tests ok');
+
+// Format de la web del Ministeri: valors { pro, def }, codis de partit, dades anteriors (…Ant) i mapa
+const codeMap = { '7': 'PP', '1': 'PSOE', '6': 'VOX', '13': 'FA', '67': 'UPN-PP', '43': 'ERC', '30': 'NC-BC, PODEMOS, IU, SUMAR', '48': 'ALHORA' };
+const min = { scope: {
+  escrutinio: { porcMesasEscrutadas: { pro: 12.5, def: 12.5 }, partidos: [
+    { codigo: 7, votos: { pro: 1 }, escanos: { pro: 140, def: 140 } }, { codigo: 1, escanos: { pro: 110, def: 110 } },
+    { codigo: 6, escanos: { pro: 60, def: 60 } }, { codigo: 13, escanos: { pro: 20, def: 20 } }, { codigo: 67, escanos: { pro: 2, def: 2 } },
+    { codigo: 43, escanos: { pro: 8, def: 8 } }, { codigo: 30, escanos: { pro: 1, def: 1 } }, { codigo: 48, escanos: { pro: 1, def: 1 } }, { codigo: 99, escanos: { pro: 8, def: 8 } } ] },
+  escrutinioAnt: { porcMesasEscrutadas: 100, partidos: [{ codigo: 7, escanos: 137 }, { codigo: 1, escanos: 213 }] } },
+  mapa: [{ escrutinio: { partidos: [{ codigo: 7, escanos: { pro: 3 } }] } }] };
+const m = parseFeed(min, P, codeMap);
+assert.equal(m.escrutado, 12.5);
+assert.equal(m.seats.pp, 140); assert.equal(m.seats.upn, 2); assert.equal(m.seats.fa, 21); assert.equal(m.seats.alhora, 1); assert.equal(m.seats.otros, 8);
+assert.equal(matchParty('UPN-PP', P), 'upn'); assert.equal(matchParty('CCa-1ºCAN', P), 'cc'); assert.equal(matchParty('PSE-EE (PSOE)', P), 'psoe');
+console.log('ministeri tests ok');
