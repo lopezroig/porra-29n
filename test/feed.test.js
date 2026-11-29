@@ -44,3 +44,12 @@ assert.equal(m.escrutado, 12.5);
 assert.equal(m.seats.pp, 140); assert.equal(m.seats.upn, 2); assert.equal(m.seats.fa, 21); assert.equal(m.seats.alhora, 1); assert.equal(m.seats.otros, 8);
 assert.equal(matchParty('UPN-PP', P), 'upn'); assert.equal(matchParty('CCa-1ºCAN', P), 'cc'); assert.equal(matchParty('PSE-EE (PSOE)', P), 'psoe');
 console.log('ministeri tests ok');
+
+// Dades reals del Ministeri (9,43% escrutat): codis + "cargos"
+const real = { scope: { escrutinio: { envio: 19, censoNocheEscrutado: { pro: 82358 }, mesasEscrutadas: { pro: 40 }, porcMesasEscrutadas: { pro: 9.43, def: 9.43 }, cargos: { pro: 350 },
+  partidos: [['7',121],['1',114],['6',51],['43',11],['13',10],['133',8],['42',5],['4',4],['70',3],['77',3],['109',2],['67',1],['5',0]].map(([c, n]) => ({ codigo: c, cargos: { pro: n, def: n }, votos: { pro: 0 } })) } }, mapa: [] };
+const cm = { '7':'PP','1':'PSOE','6':'VOX','43':'ERC','13':'FA','133':'EH BILDU','42':'JxCat','4':'ADELANTE ANDALUCÍA','70':'EAJ-PNV','77':'COMPROMIS-EUPV-PODEM-ERPV','109':'BNG','67':'UPN-PP','5':'PACMA' };
+const rr = parseFeed(real, P, cm);
+assert.equal(rr.escrutado, 9.43);
+assert.deepEqual([rr.seats.pp, rr.seats.psoe, rr.seats.vox, rr.seats.erc, rr.seats.fa, rr.seats.bildu, rr.seats.junts, rr.seats.aa, rr.seats.pnv, rr.seats.bng, rr.seats.upn, rr.seats.otros], [121,114,51,11,13,8,5,4,3,2,1,0]);
+console.log('dades reals ok');
